@@ -20,7 +20,8 @@ import { registerIPCHandlers } from '../ipc/handlers.js';
 import { syncContentToDatabase } from './content-sync.js';
 import { SyncService, checkAndGenerateSummaries, initializeAnalytics } from '@backend/analytics';
 import { initializeAiTutor } from '@backend/ai-tutor';
-import { getDeviceInfo, checkLocationPermissionAndPrompt, updateLocationFromIP, readConfig, writeConfig, registerAfeInControlledRmsStore } from './device-info.js';
+import { getDeviceInfo, checkLocationPermissionAndPrompt, updateLocationFromIP, readConfig, writeConfig, registerAfeInControlledRmsStore, getEffectiveServerUrl, isDeveloperModeActive } from './device-info.js';
+import { flushUnsyncedFeedbacks } from './feedback-sync.js';
 import { SessionManager } from './session-manager.js';
 import { init as initSTT } from '@backend/stt-engine';
 import { init as initTTS } from '@backend/tts-engine';
@@ -150,6 +151,11 @@ if (isLowEndDevice()) {
     app.commandLine.appendSwitch('js-flags', '--max-old-space-size=512');
 }
 app.commandLine.appendSwitch('enable-experimental-web-platform-features');
+if (process.platform === 'linux') {
+    app.commandLine.appendSwitch('ignore-gpu-blocklist');
+    app.commandLine.appendSwitch('enable-gpu-rasterization');
+    app.commandLine.appendSwitch('enable-zero-copy');
+}
 
 /**
  * Convert Windows paths to file: URLs for net.fetch
@@ -436,6 +442,9 @@ async function initialize() {
                             wasOffline = false;
                             // Try to resolve location from IP if allowed and unset (internally throttled)
                             await updateLocationFromIP(net.fetch);
+
+                            // Flush any pending unsynced user feedbacks
+                            await flushUnsyncedFeedbacks();
                         } else {
                             if (wasOffline !== true) {
                                 console.log('[SyncEngine] Offline - skipping sync attempt.');
@@ -445,8 +454,7 @@ async function initialize() {
                         }
 
                         const deviceInfo = await getDeviceInfo();
-                        const rawServerUrl = process.env.CENTRALIZED_SERVER_URL || 'https://rms-api.thesama.in/api/afe';
-                        const serverUrl = rawServerUrl.replace(/\/+$/, '');
+                        const serverUrl = getEffectiveServerUrl();
                         const syncService = new SyncService(serverUrl, net.fetch);
 
                         // 1. One-time historical backfill (Runs once per laptop to link legacy/orphaned sessions in RMS DB)
@@ -552,17 +560,18 @@ app.whenReady().then(async () => {
 
     // Register 'media' protocol to serve videos securely from APP_DATA
     protocol.handle('media', (request) => {
-        const url = request.url.replace('media://', '');
+        const url = request.url.replace(/^media:\/\/+/, '');
         // Decode URL to handle spaces etc
         const decodedPath = decodeURIComponent(url);
+        const cleanRelativePath = decodedPath.replace(/^[/\\]+/, '');
 
         // Construct absolute path to the file
         // Manifest paths are relative to APP_DATA_ROOT (e.g. "assets/videos/foo.mp4")
-        let assetPath = path.join(PATHS.ROOT, decodedPath);
+        let assetPath = path.join(PATHS.ROOT, cleanRelativePath);
 
         // In development, if the file doesn't exist in dev-data/assets, fallback to installer-assets/assets
         if (!app.isPackaged && !fs.existsSync(assetPath)) {
-            const devFallbackPath = path.join(app.getAppPath(), '../../installer-assets', decodedPath);
+            const devFallbackPath = path.join(app.getAppPath(), '../../installer-assets', cleanRelativePath);
             if (fs.existsSync(devFallbackPath)) {
                 assetPath = devFallbackPath;
             }

@@ -1,0 +1,144 @@
+name: Build and Release (Windows & Linux)
+
+on:
+  push:
+    branches:
+      - build/linux
+      - main
+      - UAT
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  # =========================================================
+  # WINDOWS RUNNER: Builds NSIS Installer (.exe) & latest.yml
+  # =========================================================
+  build-windows:
+    name: Build & Release Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Download and extract video assets
+        shell: pwsh
+        run: |
+          $videoDir = "installer-assets/assets"
+          Write-Host "Downloading videos.rar from GitHub Release..."
+          curl -L -o "$videoDir/videos.rar" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assests-v1/videos.rar"
+          Write-Host "Extracting videos..."
+          7z x "$videoDir/videos.rar" -o"$videoDir" -y
+          Remove-Item "$videoDir/videos.rar" -Force
+          Write-Host "Video assets ready:"
+          Get-ChildItem "$videoDir/videos" -Recurse | Select-Object FullName
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm build
+
+      - name: Package & Publish Windows Installer
+        run: pnpm publish:installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-installer
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.blockmap
+            apps/desktop/release/latest.yml
+          retention-days: 14
+
+  # =========================================================
+  # LINUX RUNNER: Builds AppImage, .deb & latest-linux.yml
+  # =========================================================
+  build-linux:
+    name: Build & Release Linux
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Download and extract video assets
+        run: |
+          VIDEO_DIR="installer-assets/assets"
+          echo "Downloading videos.rar from GitHub Release..."
+          curl -L -o "$VIDEO_DIR/videos.rar" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assests-v1/videos.rar"
+          echo "Extracting videos..."
+          7z x "$VIDEO_DIR/videos.rar" -o"$VIDEO_DIR" -y
+          rm -f "$VIDEO_DIR/videos.rar"
+          echo "Video assets ready:"
+          ls -lR "$VIDEO_DIR/videos/"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3 libsqlite3-dev
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build workspace packages
+        run: pnpm build
+
+      - name: Ensure executable permissions on Linux native binaries
+        run: |
+          chmod +x packages/backend/stt-engine/whisper-cli || true
+          chmod +x packages/backend/tts-engine/piper || true
+
+      - name: Package & Publish Linux installer (.deb & .AppImage)
+        run: pnpm publish:installer:linux
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-installers
+          path: |
+            apps/desktop/release/*.deb
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/latest-linux.yml
+          retention-days: 14

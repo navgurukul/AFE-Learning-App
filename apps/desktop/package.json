@@ -1,23 +1,26 @@
 {
     "name": "desktop",
     "type": "module",
-    "version": "1.5.31",
+    "version": "1.5.34",
     "private": true,
     "description": "Electron main process for Offline Learning App",
-    "author": "NavGurukul",
+    "author": "NavGurukul <info@navgurukul.org>",
     "main": "./dist/main/index.js",
     "repository": {
         "type": "git",
         "url": "https://github.com/navgurukul/AFE-Learning-App"
     },
     "scripts": {
-        "dev": "concurrently \"pnpm dev:main\" \"pnpm dev:renderer\"",
-        "dev:main": "tsc -b && pnpm copy-preload && electron .",
+        "pc": "node ../../scripts/pc.js",
+        "dev": "node ../../scripts/platform-runner.js dev",
+        "dev:main": "tsc -b && node ../../scripts/copy-preload.js && electron .",
         "dev:renderer": "pnpm --filter renderer dev",
-        "copy-preload": "node -e \"const fs=require('fs'); fs.mkdirSync('dist/preload', { recursive: true }); fs.copyFileSync('src/preload/secure.cjs', 'dist/preload/secure.cjs')\"",
-        "build": "tsc && pnpm copy-preload",
-        "build:installer": "pnpm build && pnpm --filter renderer build && npx cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.config.cjs",
-        "publish:installer": "pnpm build && pnpm --filter renderer build && npx cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.config.cjs -p always",
+        "copy-preload": "node ../../scripts/copy-preload.js",
+        "build": "tsc && node ../../scripts/copy-preload.js",
+        "build:installer": "node ../../scripts/platform-runner.js build:installer",
+        "build:installer:linux": "node ../../scripts/platform-runner.js build:installer --target=linux",
+        "publish:installer": "node ../../scripts/platform-runner.js publish:installer",
+        "publish:installer:linux": "node ../../scripts/platform-runner.js publish:installer --target=linux",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
@@ -38,6 +41,7 @@
         "file-uri-to-path": "^2.0.0",
         "fs-extra": "^11.3.6",
         "js-yaml": "^5.2.1",
+        "jsonfile": "^6.1.0",
         "lazy-val": "^1.0.5",
         "lodash.escaperegexp": "^4.1.2",
         "lodash.isequal": "^4.5.0",
@@ -45,6 +49,7 @@
         "ollama": "^0.5.18",
         "semver": "^7.8.5",
         "tiny-typed-emitter": "^2.1.0",
+        "universalify": "^2.0.1",
         "whatwg-fetch": "^3.6.20",
         "zod": "^3.25.76"
     },
@@ -53,7 +58,7 @@
         "@types/node": "20",
         "concurrently": "^8.2.2",
         "cross-env": "^10.1.0",
-        "electron": "^28.1.3",
+        "electron": "28.1.3",
         "electron-builder": "^24.9.1",
         "prebuild-install": "^7.1.3",
         "typescript": "^5.3.3"

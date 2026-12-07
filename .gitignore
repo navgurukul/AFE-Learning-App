@@ -32,6 +32,9 @@ logs
 # Installer outputs
 *.exe
 *.msi
+*.deb
+*.AppImage
+*.rpm
 release
 
 # Database (local development)
@@ -53,3 +56,4 @@ scratch
 scratch/*
 certs/*
 certs
+installer-assets/assets/videos.rar

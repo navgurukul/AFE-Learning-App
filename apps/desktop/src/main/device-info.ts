@@ -31,6 +31,7 @@ export interface Config {
     customSerialNumber?: string;
     customMacAddress?: string;
     pendingServerReconciliation?: boolean;
+    isDeveloperMode?: boolean;
 }
 
 // Config file path
@@ -254,16 +255,62 @@ export async function getSerialNumber(forceHardware = false): Promise<string> {
             if (serial !== 'UNKNOWN-SERIAL') cachedSerialNumber = serial;
             return serial;
         } else if (process.platform === 'linux') {
+            // 1. Try product_serial (requires root or relaxed DMI permissions)
             try {
                 const serial = fs.readFileSync('/sys/class/dmi/id/product_serial', 'utf8').trim();
-                if (serial && serial !== 'UNKNOWN-SERIAL') cachedSerialNumber = serial;
-                return serial;
-            } catch (e) {
-                const { stdout } = await execAsync('cat /var/lib/dbus/machine-id');
-                const serial = stdout.trim() || 'UNKNOWN-SERIAL';
-                if (serial !== 'UNKNOWN-SERIAL') cachedSerialNumber = serial;
-                return serial;
-            }
+                if (isValidSerial(serial)) {
+                    cachedSerialNumber = serial;
+                    return serial;
+                }
+            } catch (e) {}
+
+            // 2. Try board_serial
+            try {
+                const serial = fs.readFileSync('/sys/class/dmi/id/board_serial', 'utf8').trim();
+                if (isValidSerial(serial)) {
+                    cachedSerialNumber = serial;
+                    return serial;
+                }
+            } catch (e) {}
+
+            // 3. Try dmidecode (if available and running with elevated permissions)
+            try {
+                const { stdout } = await execAsync('dmidecode -s system-serial-number', { timeout: 3000 });
+                const serial = stdout.trim();
+                if (isValidSerial(serial)) {
+                    cachedSerialNumber = serial;
+                    return serial;
+                }
+            } catch (e) {}
+
+            // 4. Fallback: machine-id (/var/lib/dbus/machine-id or /etc/machine-id)
+            try {
+                let machineId = '';
+                if (fs.existsSync('/var/lib/dbus/machine-id')) {
+                    machineId = fs.readFileSync('/var/lib/dbus/machine-id', 'utf8').trim();
+                } else if (fs.existsSync('/etc/machine-id')) {
+                    machineId = fs.readFileSync('/etc/machine-id', 'utf8').trim();
+                }
+                if (machineId && machineId.length >= 8) {
+                    cachedSerialNumber = machineId;
+                    return machineId;
+                }
+            } catch (e) {}
+
+            // 5. Hardware MAC hash fallback
+            try {
+                const mac = await getMacAddress();
+                if (mac && mac !== 'UNKNOWN-MAC') {
+                    const hash = crypto.createHash('sha256').update(mac).digest('hex').slice(0, 8).toUpperCase();
+                    cachedSerialNumber = `FP-${hash}`;
+                    return cachedSerialNumber;
+                }
+            } catch (e) {}
+
+            // 6. Final fallback: persist a generated UUID
+            const uuid = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
+            cachedSerialNumber = `NG-${uuid}`;
+            return cachedSerialNumber;
         }
         return 'UNKNOWN-SERIAL';
     } catch (error) {
@@ -278,7 +325,7 @@ export async function getSerialNumber(forceHardware = false): Promise<string> {
 export function readConfig(): Required<Config> {
     const defaultConfig: Required<Config> = {
         ngoKey: 'D3F41T-K37',
-        partnerName: 'Sama Digital Foundation – 1',
+        partnerName: 'Sama Digital Platform',
         schoolName: 'sama',
         schoolUdise: null,
         state: '',
@@ -294,7 +341,8 @@ export function readConfig(): Required<Config> {
         historicalSyncCompleted: false,
         customSerialNumber: '',
         customMacAddress: '',
-        pendingServerReconciliation: false
+        pendingServerReconciliation: false,
+        isDeveloperMode: false
     };
 
     try {
@@ -324,12 +372,40 @@ export function readConfig(): Required<Config> {
             historicalSyncCompleted: config.historicalSyncCompleted === true,
             customSerialNumber: config.customSerialNumber || defaultConfig.customSerialNumber,
             customMacAddress: config.customMacAddress || defaultConfig.customMacAddress,
-            pendingServerReconciliation: config.pendingServerReconciliation === true
+            pendingServerReconciliation: config.pendingServerReconciliation === true,
+            isDeveloperMode: config.isDeveloperMode === true
         };
     } catch (error) {
         console.error('[DeviceInfo] Failed to read config:', error);
         return defaultConfig;
     }
+}
+
+/**
+ * Check if developer mode is currently active (via config or env IS_DEV)
+ */
+export function isDeveloperModeActive(): boolean {
+    return readConfig().isDeveloperMode === true || process.env.IS_DEV === 'true' || process.env.IS_DEV === '1';
+}
+
+/**
+ * Toggle or set Developer Mode state
+ */
+export function setDeveloperModeActive(enabled: boolean): void {
+    writeConfig({ isDeveloperMode: enabled });
+    console.log(`🛠️ [DeviceInfo] Developer mode set to: ${enabled}`);
+}
+
+/**
+ * Get the effective centralized server URL depending on whether Developer Mode is active
+ */
+export function getEffectiveServerUrl(): string {
+    if (isDeveloperModeActive()) {
+        const raw = process.env.CENTRALIZED_DEV_SERVER_URL || 'https://rms-api.thesama.in/api/afe';
+        return raw.replace(/\/+$/, '');
+    }
+    const raw = process.env.CENTRALIZED_SERVER_URL || 'https://rms-api.thesama.in/api/afe';
+    return raw.replace(/\/+$/, '');
 }
 
 /**
@@ -501,7 +577,7 @@ export async function getDeviceInfo(): Promise<DeviceInfo> {
         serialNumber,
         macAddress,
         appVersion: app.getVersion(),
-        partnerName: config.partnerName || 'Sama Digital Foundation – 1',
+        partnerName: config.partnerName || 'Sama Digital Platform',
         countryCode: config.countryCode || 'IN',
         distributionChannelHostId: config.distributionChannelHostId || 'Sama Platform 1',
         ngoKey: config.ngoKey,
