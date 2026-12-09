@@ -2,6 +2,7 @@
 // Uses window.electronAPI from preload (NO direct backend imports)
 
 import { IPC_CHANNELS, type IPCContract } from '@afe/shared';
+import { clearSessionVideoAudioLanguage } from './videoAudioLanguage.ts';
 
 class IPCClient {
     private async invoke<K extends keyof IPCContract>(
@@ -275,6 +276,7 @@ class IPCClient {
 
     // Sessions
     async startSession(studentId: string, language?: string): Promise<void> {
+        clearSessionVideoAudioLanguage();
         await this.invoke(IPC_CHANNELS.SESSION_START, { studentId, language });
     }
 
@@ -285,6 +287,7 @@ class IPCClient {
         exploreCareerRating?: number | null,
         seeMoreToursRating?: number | null
     ): Promise<void> {
+        clearSessionVideoAudioLanguage();
         await this.invoke(IPC_CHANNELS.SESSION_END, { csat, itp, overallRating, exploreCareerRating, seeMoreToursRating });
     }
 
@@ -301,6 +304,7 @@ class IPCClient {
     }
 
     async updateSessionLanguage(language: string): Promise<void> {
+        clearSessionVideoAudioLanguage();
         await this.invoke(IPC_CHANNELS.SESSION_UPDATE_LANGUAGE, { language });
     }
 
