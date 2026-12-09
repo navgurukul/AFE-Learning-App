@@ -1,5 +1,49 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { Languages, ChevronDown, Check } from 'lucide-react';
 import { ipc } from '../lib/ipc.ts';
+import {
+    getSessionVideoAudioLanguage,
+    setSessionVideoAudioLanguage,
+} from '../lib/videoAudioLanguage.ts';
+
+interface SupportedAudioLanguage {
+    name: string;
+    native: string;
+    codes: readonly string[];
+}
+
+const SUPPORTED_AUDIO_LANGUAGES: readonly SupportedAudioLanguage[] = [
+    { name: 'English', native: 'English', codes: ['eng', 'en'] },
+    { name: 'Hindi', native: 'हिन्दी', codes: ['hin', 'hi'] },
+    { name: 'Telugu', native: 'తెలుగు', codes: ['tel', 'te'] },
+    { name: 'Gujarati', native: 'ગુજરાતી', codes: ['guj', 'gu'] },
+    { name: 'Marathi', native: 'मराठी', codes: ['mar', 'mr'] },
+    { name: 'Kannada', native: 'ಕನ್ನಡ', codes: ['kan', 'kn'] },
+    { name: 'Tamil', native: 'தமிழ்', codes: ['tam', 'ta'] },
+];
+
+interface AvailableAudioTrackOption {
+    name: string;
+    native: string;
+    trackIndex: number;
+}
+
+function matchSupportedAudioLanguage(trackLang: string, trackLabel: string): SupportedAudioLanguage | null {
+    const normLang = (trackLang || '').trim().toLowerCase();
+    const normLabel = (trackLabel || '').trim().toLowerCase();
+
+    for (const lang of SUPPORTED_AUDIO_LANGUAGES) {
+        const lowerName = lang.name.toLowerCase();
+        if (
+            lang.codes.includes(normLang) ||
+            normLabel.includes(lowerName) ||
+            lang.codes.some((code) => code.length === 3 && normLabel.includes(code))
+        ) {
+            return lang;
+        }
+    }
+    return null;
+}
 
 interface VideoPlayerProps {
     src: string;
@@ -60,6 +104,7 @@ function calculateUniqueWatched(segments: [number, number][], duration: number):
 
 export function VideoPlayer({ src, lessonId, studentId, language, initialProgress, onCompleted, onProgressUpdate }: VideoPlayerProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
+    const courseLanguage = language || 'English';
 
     // Core states
     const [isPlaying, setIsPlaying] = useState(false);
@@ -68,18 +113,55 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
     const [duration, setDuration] = useState(0);
     const [watchTime, setWatchTime] = useState(initialProgress?.totalWatchDuration || 0);
     const [completed, setCompleted] = useState(false);
-    const [toastMessage, setToastMessage] = useState<string | null>(null);
+    const [toast, setToast] = useState<{ message: string; variant: 'warning' | 'info' } | null>(null);
     const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const showToast = (message: string) => {
+    // Session-scoped, video-only audio language state
+    const [activeAudioLanguage, setActiveAudioLanguage] = useState<string>(
+        () => getSessionVideoAudioLanguage(studentId) || courseLanguage
+    );
+    const [availableAudioLanguages, setAvailableAudioLanguages] = useState<AvailableAudioTrackOption[]>([]);
+    const [audioMenuOpen, setAudioMenuOpen] = useState(false);
+    const audioMenuRef = useRef<HTMLDivElement>(null);
+    const programmaticSeekResetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const showToast = (message: string, variant: 'warning' | 'info' = 'warning') => {
         if (toastTimeoutRef.current) {
             clearTimeout(toastTimeoutRef.current);
         }
-        setToastMessage(message);
+        setToast({ message, variant });
         toastTimeoutRef.current = setTimeout(() => {
-            setToastMessage(null);
+            setToast(null);
         }, 3000);
     };
+
+    // Sync active video audio language if student or course language changes
+    useEffect(() => {
+        setActiveAudioLanguage(getSessionVideoAudioLanguage(studentId) || courseLanguage);
+    }, [studentId, courseLanguage]);
+
+    // Close audio language dropdown when clicking outside or pressing Escape
+    useEffect(() => {
+        if (!audioMenuOpen) return;
+
+        const handleClickOutside = (event: MouseEvent) => {
+            if (audioMenuRef.current && !audioMenuRef.current.contains(event.target as Node)) {
+                setAudioMenuOpen(false);
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setAudioMenuOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [audioMenuOpen]);
 
     // Terminate any Picture-in-Picture on component unmount
     useEffect(() => {
@@ -90,42 +172,55 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
             if (toastTimeoutRef.current) {
                 clearTimeout(toastTimeoutRef.current);
             }
+            if (programmaticSeekResetRef.current) {
+                clearTimeout(programmaticSeekResetRef.current);
+            }
         };
     }, []);
 
     // Track selection logic
-    const selectAudioTrack = () => {
+    const selectAudioTrack = useCallback((requestedLanguage?: string, flushBuffer = false) => {
         const video = videoRef.current;
         if (!video) return;
 
         const audioTracks = (video as any).audioTracks;
         if (!audioTracks || audioTracks.length === 0) {
             console.warn('[VideoPlayer] audioTracks API not supported or no tracks available');
+            setAvailableAudioLanguages([]);
             return;
         }
 
-        const targetLang = (language || 'English').toLowerCase();
-        console.log(`[VideoPlayer] Selecting audio track for language: ${language} (total tracks: ${audioTracks.length})`);
+        // Discover available supported language tracks in this video
+        const discoveredByName = new Map<string, AvailableAudioTrackOption>();
+        for (let i = 0; i < audioTracks.length; i++) {
+            const track = audioTracks[i];
+            const matchedLang = matchSupportedAudioLanguage(track.language, track.label);
+            if (matchedLang && !discoveredByName.has(matchedLang.name)) {
+                discoveredByName.set(matchedLang.name, {
+                    name: matchedLang.name,
+                    native: matchedLang.native,
+                    trackIndex: i,
+                });
+            }
+        }
+        const orderedOptions = SUPPORTED_AUDIO_LANGUAGES
+            .map((lang) => discoveredByName.get(lang.name))
+            .filter((opt): opt is AvailableAudioTrackOption => Boolean(opt));
+        setAvailableAudioLanguages(orderedOptions);
+
+        const desiredLanguage = requestedLanguage || activeAudioLanguage || courseLanguage;
+        const targetLang = desiredLanguage.toLowerCase();
+        console.log(`[VideoPlayer] Selecting audio track for language: ${desiredLanguage} (total tracks: ${audioTracks.length})`);
 
         let matchedIndex = -1;
 
-        // Try to match track by language property or label
+        // Try to match track by supported language mapping
         for (let i = 0; i < audioTracks.length; i++) {
             const track = audioTracks[i];
-            const trackLang = (track.language || '').toLowerCase();
-            const trackLabel = (track.label || '').toLowerCase();
-
+            const matchedLang = matchSupportedAudioLanguage(track.language, track.label);
             console.log(`[VideoPlayer] Track ${i}: id=${track.id}, language=${track.language}, label=${track.label}, enabled=${track.enabled}`);
 
-            if (
-                (targetLang === 'english' && (trackLang === 'eng' || trackLang === 'en' || trackLabel.includes('eng') || trackLabel.includes('english'))) ||
-                (targetLang === 'hindi' && (trackLang === 'hin' || trackLang === 'hi' || trackLabel.includes('hin') || trackLabel.includes('hindi'))) ||
-                (targetLang === 'telugu' && (trackLang === 'tel' || trackLang === 'te' || trackLabel.includes('tel') || trackLabel.includes('telugu'))) ||
-                (targetLang === 'tamil' && (trackLang === 'tam' || trackLang === 'ta' || trackLabel.includes('tam') || trackLabel.includes('tamil'))) ||
-                (targetLang === 'kannada' && (trackLang === 'kan' || trackLang === 'kn' || trackLabel.includes('kan') || trackLabel.includes('kannada'))) ||
-                (targetLang === 'marathi' && (trackLang === 'mar' || trackLang === 'mr' || trackLabel.includes('mar') || trackLabel.includes('marathi'))) ||
-                (targetLang === 'gujarati' && (trackLang === 'guj' || trackLang === 'gu' || trackLabel.includes('guj') || trackLabel.includes('gujarati')))
-            ) {
+            if (matchedLang && matchedLang.name.toLowerCase() === targetLang) {
                 matchedIndex = i;
                 break;
             }
@@ -153,7 +248,7 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
 
         // Fallback default
         if (matchedIndex === -1) {
-            console.warn(`[VideoPlayer] No matching track found for ${language}. Falling back to default first track.`);
+            console.warn(`[VideoPlayer] No matching track found for ${desiredLanguage}. Falling back to default first track.`);
             matchedIndex = 0;
         }
 
@@ -161,13 +256,52 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
         for (let i = 0; i < audioTracks.length; i++) {
             audioTracks[i].enabled = (i === matchedIndex);
         }
-        console.log(`[VideoPlayer] Enabled track index ${matchedIndex} for language ${language}`);
+        console.log(`[VideoPlayer] Enabled track index ${matchedIndex} for language ${desiredLanguage}`);
+
+        // Flush Chromium audio buffer so manual mid-playback track switches take effect immediately
+        if (flushBuffer && video.readyState >= 2) {
+            const wasPlaying = !video.paused;
+            const currentPos = video.currentTime;
+            if (currentPos > 0.05) {
+                isProgrammaticSeek.current = true;
+                if (programmaticSeekResetRef.current) {
+                    clearTimeout(programmaticSeekResetRef.current);
+                }
+                video.currentTime = Math.max(0, currentPos - 0.01);
+                programmaticSeekResetRef.current = setTimeout(() => {
+                    isProgrammaticSeek.current = false;
+                }, 300);
+                if (wasPlaying) {
+                    video.play().catch(() => { });
+                }
+            }
+        }
+    }, [activeAudioLanguage, courseLanguage]);
+
+    const handleVideoAudioLanguageSelect = (langName: string) => {
+        setAudioMenuOpen(false);
+        if (langName.toLowerCase() === activeAudioLanguage.toLowerCase()) {
+            return;
+        }
+
+        setActiveAudioLanguage(langName);
+        setSessionVideoAudioLanguage(
+            studentId,
+            langName.toLowerCase() === courseLanguage.toLowerCase() ? null : langName
+        );
+        selectAudioTrack(langName, true);
+        showToast(
+            langName.toLowerCase() === courseLanguage.toLowerCase()
+                ? `Video audio set to ${langName} (course language)`
+                : `Video audio switched to ${langName} (this session only)`,
+            'info'
+        );
     };
 
-    // Keep track selection active when language or video duration changes
+    // Keep track selection active when active audio language or video duration changes
     useEffect(() => {
         selectAudioTrack();
-    }, [language, duration]);
+    }, [selectAudioTrack, duration]);
 
     // Refs for timeline tracking and throttling
     const watchedSegmentsRef = useRef<[number, number][]>([]);
@@ -367,6 +501,10 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
         if (!videoRef.current) return;
         if (isProgrammaticSeek.current) {
             isProgrammaticSeek.current = false;
+            if (programmaticSeekResetRef.current) {
+                clearTimeout(programmaticSeekResetRef.current);
+                programmaticSeekResetRef.current = null;
+            }
             return;
         }
 
@@ -465,24 +603,24 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
                 alignItems: 'center',
                 position: 'relative'
             }}>
-                {toastMessage && (
+                {toast && (
                     <div style={{
                         position: 'absolute',
                         top: '20px',
                         left: '50%',
                         transform: 'translateX(-50%)',
-                        backgroundColor: '#ef476f',
+                        backgroundColor: toast.variant === 'info' ? '#141210' : '#ef476f',
                         color: 'white',
                         padding: '8px 16px',
                         border: '2.5px solid #141210',
                         borderRadius: '12px',
-                        boxShadow: '4px 4px 0 #141210',
+                        boxShadow: toast.variant === 'info' ? '4px 4px 0 #FFD166' : '4px 4px 0 #141210',
                         fontWeight: 700,
                         zIndex: 10,
                         textAlign: 'center',
                         fontSize: '15px'
                     }}>
-                        {toastMessage}
+                        {toast.message}
                     </div>
                 )}
                 <video
@@ -540,30 +678,159 @@ export function VideoPlayer({ src, lessonId, studentId, language, initialProgres
                     </span>
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                    <span style={{ fontSize: 14, fontWeight: 700, color: '#141210' }}>Playback Speed:</span>
-                    {[1, 1.25, 1.5, 2].map((speed) => (
-                        <button
-                            key={speed}
-                            onClick={() => handleSpeedChange(speed)}
-                            className="neo-btn"
-                            style={{
-                                cursor: 'pointer',
-                                padding: '4px 10px',
-                                fontSize: '13px',
-                                fontWeight: 700,
-                                backgroundColor: playbackRate === speed ? '#FFD166' : '#FFFFFF',
-                                color: '#141210',
-                                border: '2px solid #141210',
-                                borderRadius: '8px',
-                                boxShadow: playbackRate === speed ? '2px 2px 0 #141210' : 'none',
-                                transform: playbackRate === speed ? 'translate(-1px, -1px)' : 'none',
-                                transition: 'all 0.1s ease'
-                            }}
-                        >
-                            {speed}x
-                        </button>
-                    ))}
+                <div style={{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                    {availableAudioLanguages.length > 1 && (
+                        <div ref={audioMenuRef} style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <span style={{ fontSize: 14, fontWeight: 700, color: '#141210' }}>Audio:</span>
+                            <button
+                                type="button"
+                                onClick={() => setAudioMenuOpen((prev) => !prev)}
+                                className="neo-btn"
+                                aria-haspopup="listbox"
+                                aria-expanded={audioMenuOpen}
+                                title="Switch video audio language for this session only"
+                                style={{
+                                    cursor: 'pointer',
+                                    padding: '4px 10px',
+                                    fontSize: '13px',
+                                    fontWeight: 700,
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: 6,
+                                    backgroundColor:
+                                        activeAudioLanguage.toLowerCase() !== courseLanguage.toLowerCase()
+                                            ? '#FFD166'
+                                            : '#FFFFFF',
+                                    color: '#141210',
+                                    border: '2px solid #141210',
+                                    borderRadius: '8px',
+                                    boxShadow: audioMenuOpen ? '2px 2px 0 #141210' : 'none',
+                                    transition: 'all 0.1s ease',
+                                }}
+                            >
+                                <Languages size={15} strokeWidth={2.25} />
+                                <span>{activeAudioLanguage}</span>
+                                <ChevronDown size={14} strokeWidth={2.5} />
+                            </button>
+
+                            {audioMenuOpen && (
+                                <div
+                                    role="listbox"
+                                    aria-label="Video audio language"
+                                    style={{
+                                        position: 'absolute',
+                                        bottom: 'calc(100% + 8px)',
+                                        right: 0,
+                                        minWidth: 230,
+                                        backgroundColor: '#FFFFFF',
+                                        border: '2.5px solid #141210',
+                                        borderRadius: '12px',
+                                        boxShadow: '4px 4px 0 #141210',
+                                        zIndex: 30,
+                                        overflow: 'hidden',
+                                    }}
+                                >
+                                    <div style={{
+                                        padding: '8px 12px',
+                                        borderBottom: '2px solid #141210',
+                                        backgroundColor: '#FFF8E7',
+                                        fontSize: 12,
+                                        fontWeight: 700,
+                                        color: '#141210',
+                                    }}>
+                                        Video Audio Language
+                                    </div>
+                                    <div style={{ maxHeight: 260, overflowY: 'auto', padding: '4px 0' }}>
+                                        {availableAudioLanguages.map((langOpt) => {
+                                            const isSelected = langOpt.name.toLowerCase() === activeAudioLanguage.toLowerCase();
+                                            const isCourseDefault = langOpt.name.toLowerCase() === courseLanguage.toLowerCase();
+                                            return (
+                                                <button
+                                                    key={langOpt.name}
+                                                    type="button"
+                                                    role="option"
+                                                    aria-selected={isSelected}
+                                                    onClick={() => handleVideoAudioLanguageSelect(langOpt.name)}
+                                                    style={{
+                                                        width: '100%',
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        justifyContent: 'space-between',
+                                                        gap: 10,
+                                                        padding: '8px 12px',
+                                                        backgroundColor: isSelected ? '#FFD166' : 'transparent',
+                                                        border: 'none',
+                                                        cursor: 'pointer',
+                                                        textAlign: 'left',
+                                                        fontFamily: 'inherit',
+                                                        color: '#141210',
+                                                    }}
+                                                >
+                                                    <span style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                                                        <span style={{ fontSize: 13, fontWeight: 700 }}>
+                                                            {langOpt.name}
+                                                            {isCourseDefault && (
+                                                                <span style={{
+                                                                    marginLeft: 6,
+                                                                    fontSize: 11,
+                                                                    fontWeight: 600,
+                                                                    color: '#6E6A64',
+                                                                }}>
+                                                                    (Course)
+                                                                </span>
+                                                            )}
+                                                        </span>
+                                                        {langOpt.native !== langOpt.name && (
+                                                            <span style={{ fontSize: 11, color: '#6E6A64', fontWeight: 600 }}>
+                                                                {langOpt.native}
+                                                            </span>
+                                                        )}
+                                                    </span>
+                                                    {isSelected && <Check size={15} strokeWidth={2.75} />}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                    <div style={{
+                                        padding: '7px 12px',
+                                        borderTop: '1.5px solid #E5E0D8',
+                                        backgroundColor: '#FAF8F5',
+                                        fontSize: 11,
+                                        fontWeight: 600,
+                                        color: '#6E6A64',
+                                    }}>
+                                        Videos only for this session. Resets on logout.
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#141210' }}>Playback Speed:</span>
+                        {[1, 1.25, 1.5, 2].map((speed) => (
+                            <button
+                                key={speed}
+                                onClick={() => handleSpeedChange(speed)}
+                                className="neo-btn"
+                                style={{
+                                    cursor: 'pointer',
+                                    padding: '4px 10px',
+                                    fontSize: '13px',
+                                    fontWeight: 700,
+                                    backgroundColor: playbackRate === speed ? '#FFD166' : '#FFFFFF',
+                                    color: '#141210',
+                                    border: '2px solid #141210',
+                                    borderRadius: '8px',
+                                    boxShadow: playbackRate === speed ? '2px 2px 0 #141210' : 'none',
+                                    transform: playbackRate === speed ? 'translate(-1px, -1px)' : 'none',
+                                    transition: 'all 0.1s ease'
+                                }}
+                            >
+                                {speed}x
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>

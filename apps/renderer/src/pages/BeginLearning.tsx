@@ -3,6 +3,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { ipc } from '../lib/ipc.ts';
 import type { Student } from '@afe/shared';
 import { exitPictureInPictureAndCleanup } from '../lib/mediaCleanup.ts';
+import { clearSessionVideoAudioLanguage } from '../lib/videoAudioLanguage.ts';
 import { FeedbackModal } from '../components/FeedbackModal.tsx';
 
 const AVATARS: Record<string, { emoji: string, bg: string }> = {
@@ -84,6 +85,7 @@ function BeginLearning() {
     const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
     useEffect(() => {
+        clearSessionVideoAudioLanguage();
         exitPictureInPictureAndCleanup();
         loadStudents();
     }, []);

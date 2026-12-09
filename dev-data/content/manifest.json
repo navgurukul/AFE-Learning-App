@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-06-15T10:06:33.144Z",
+  "generatedAt": "2026-12-09T13:09:11.000Z",
   "modules": [
     {
       "id": "dct-english-001",
@@ -6449,6 +6449,1756 @@
         }
       ],
       "durationMinutes": 133
+    },
+    {
+      "id": "music-english-001",
+      "contentId": "music-english-001",
+      "version": "1.0.0",
+      "hash": "music-english-hash",
+      "title": "Amazon Music: Careers Behind the Beats",
+      "description": "One tap. Millions of songs. Go behind the beats to discover how Amazon Music uses app design, coding, AI, licensing and partnerships to bring music to listeners.",
+      "language": "English",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-en-ch01-video",
+          "contentId": "music-en-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch01-video-hash",
+          "moduleId": "music-english-001",
+          "title": "A.R. Rahman Intro",
+          "description": "Watch the video to learn about A.R. Rahman Intro.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-en-ch02-video",
+          "contentId": "music-en-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch02-video-hash",
+          "moduleId": "music-english-001",
+          "title": "Do you want to meet your future self?",
+          "description": "Watch the video to learn about Do you want to meet your future self?.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-en-ch03-video",
+          "contentId": "music-en-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch03-video-hash",
+          "moduleId": "music-english-001",
+          "title": "The Orchestra of App Development",
+          "description": "Watch the video to learn about The Orchestra of App Development.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-en-ch04-video",
+          "contentId": "music-en-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch04-video-hash",
+          "moduleId": "music-english-001",
+          "title": "Beat by Beat: How an app runs",
+          "description": "Watch the video to learn about Beat by Beat: How an app runs.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-en-ch04-quiz",
+          "contentId": "music-en-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-en-ch04-quiz-hash",
+          "moduleId": "music-english-001",
+          "title": "Quiz: Beat by Beat: How an app runs",
+          "description": "Take the quiz to test your knowledge about Quiz: Beat by Beat: How an app runs.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-en-ch04-quiz-q01",
+                "question": "To build a new app feature, many people work together. What happens first to last?",
+                "options": [
+                  "Design → Sing → Listen → Launch",
+                  "Plan → Design → Build → Launch",
+                  "Play → Search → Sing → Code",
+                  "App → Song → Singer → Listener"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-en-ch04-quiz-q02",
+                "question": "Why is building an app like an orchestra?",
+                "options": [
+                  "Because different teams work together to build one experience",
+                  "Because only engineers decide everything in the app",
+                  "Because designers, engineers, and managers all do the same job",
+                  "Because the app is complete once the screen design is ready"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-en-ch05-video",
+          "contentId": "music-en-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch05-video-hash",
+          "moduleId": "music-english-001",
+          "title": "Connecting with Label Relations",
+          "description": "Watch the video to learn about Connecting with Label Relations.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-en-ch05-quiz",
+          "contentId": "music-en-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-en-ch05-quiz-hash",
+          "moduleId": "music-english-001",
+          "title": "Quiz: Connecting with Label Relations",
+          "description": "Take the quiz to test your knowledge about Quiz: Connecting with Label Relations.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-en-ch05-quiz-q01",
+                "question": "Who connects artists, record labels, and the music platform?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Label Relations Manager",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-en-ch05-quiz-q02",
+                "question": "The Label Relations team is like a bridge. What does this bridge connect to?",
+                "options": [
+                  "Artists, music labels, and Amazon Music",
+                  "Listeners, playlists, and search results",
+                  "Designers, engineers, and app features",
+                  "Lawyers, licenses, and song permissions"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-en-ch06-video",
+          "contentId": "music-en-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch06-video-hash",
+          "moduleId": "music-english-001",
+          "title": "The Search",
+          "description": "Watch the video to learn about The Search.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-en-ch06-quiz",
+          "contentId": "music-en-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-en-ch06-quiz-hash",
+          "moduleId": "music-english-001",
+          "title": "Quiz: The Search",
+          "description": "Take the quiz to test your knowledge about Quiz: The Search.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-en-ch06-quiz-q01",
+                "question": "How can a music app find the right song even when you spell the name slightly wrong?",
+                "options": [
+                  "It uses patterns in data to match your search with the most likely song",
+                  "It only works when every letter is typed correctly",
+                  "It chooses songs based only on album covers",
+                  "It asks the listener to search again every time"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-en-ch06-quiz-q02",
+                "question": "How does an Applied Scientist help a machine learning model improve?",
+                "options": [
+                  "By training it with examples and checking mistakes",
+                  "By designing the app screen",
+                  "By calling music labels",
+                  "By writing song lyrics"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-en-ch07-video",
+          "contentId": "music-en-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-en-ch07-video-hash",
+          "moduleId": "music-english-001",
+          "title": "Rights behind the Rhythm",
+          "description": "Watch the video to learn about Rights behind the Rhythm.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-en-ch07-quiz",
+          "contentId": "music-en-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-en-ch07-quiz-hash",
+          "moduleId": "music-english-001",
+          "title": "Quiz: Rights behind the Rhythm",
+          "description": "Take the quiz to test your knowledge about Quiz: Rights behind the Rhythm.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-en-ch07-quiz-q01",
+                "question": "Who makes sure all licensing rules are followed?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Lawyer",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-en-ch07-quiz-q02",
+                "question": "Before a music app can play a song, what does it need from the song’s owners?",
+                "options": [
+                  "Permission or license to play the song",
+                  "The song’s name and artist details",
+                  "A place to show the song in the app",
+                  "A playlist where the song can be added"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-hindi-001",
+      "contentId": "music-hindi-001",
+      "version": "1.0.0",
+      "hash": "music-hindi-hash",
+      "title": "Amazon Music: Beats के पीछे की Careers",
+      "description": "एक tap. लाखों गाने. Beats के पीछे जाकर जानें कि Amazon Music app design, coding, AI, licensing और partnerships से music listeners तक कैसे पहुँचाता है.",
+      "language": "Hindi",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-hi-ch01-video",
+          "contentId": "music-hi-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch01-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "ए. आर. रहमान का परिचय",
+          "description": "ए. आर. रहमान का परिचय के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-hi-ch02-video",
+          "contentId": "music-hi-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch02-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "क्या आप अपने भविष्य के स्वरूप से मिलना चाहते हैं?",
+          "description": "क्या आप अपने भविष्य के स्वरूप से मिलना चाहते हैं? के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-hi-ch03-video",
+          "contentId": "music-hi-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch03-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "ऐप डेवलपमेंट का ऑर्केस्ट्रा",
+          "description": "ऐप डेवलपमेंट का ऑर्केस्ट्रा के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-hi-ch04-video",
+          "contentId": "music-hi-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch04-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "ताल दर ताल: एक ऐप कैसे चलता है",
+          "description": "ताल दर ताल: एक ऐप कैसे चलता है के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-hi-ch04-quiz",
+          "contentId": "music-hi-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-hi-ch04-quiz-hash",
+          "moduleId": "music-hindi-001",
+          "title": "क्विज़: ताल दर ताल: एक ऐप कैसे चलता है",
+          "description": "क्विज़: ताल दर ताल: एक ऐप कैसे चलता है के बारे में अपनी जानकारी परखने के लिए क्विज खेलें।",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-hi-ch04-quiz-q01",
+                "question": "एक नए App feature को बनाने के लिए कई लोग मिलकर काम करते हैं। शुरुआत से अंत तक क्या-क्या होता है?",
+                "options": [
+                  "Design → Sing → Listen → Launch",
+                  "Plan → Design → Build → Launch",
+                  "Play → Search → Sing → Code",
+                  "App → Song → Singer → Listener"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-hi-ch04-quiz-q02",
+                "question": "App बनाना एक Orchestra जैसा क्यों होता है?",
+                "options": [
+                  "क्योंकि अलग-अलग teams मिलकर एक experience तैयार करती हैं।",
+                  "क्योंकि App में हर फैसला सिर्फ engineers लेते हैं।",
+                  "क्योंकि designers, engineers और managers सब एक ही काम करते हैं।",
+                  "क्योंकि screen designs तैयार होते ही App पूरा हो जाता है।"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-hi-ch05-video",
+          "contentId": "music-hi-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch05-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "लेबल संबंधों से जुड़ना",
+          "description": "लेबल संबंधों से जुड़ना के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-hi-ch05-quiz",
+          "contentId": "music-hi-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-hi-ch05-quiz-hash",
+          "moduleId": "music-hindi-001",
+          "title": "क्विज़: लेबल संबंधों से जुड़ना",
+          "description": "क्विज़: लेबल संबंधों से जुड़ना के बारे में अपनी जानकारी परखने के लिए क्विज खेलें।",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-hi-ch05-quiz-q01",
+                "question": "Artists, record labels और music platform को कौन जोड़ता है?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Label Relations Manager",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-hi-ch05-quiz-q02",
+                "question": "Label Relations team एक पुल की तरह होती है। यह पुल किन्हें जोड़ता है?",
+                "options": [
+                  "Artists, Music Labels और Amazon Music को",
+                  "Listeners, Playlists और Search results को",
+                  "Designers, Engineers और App features को",
+                  "Lawyers, Licenses और Permissions को"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-hi-ch06-video",
+          "contentId": "music-hi-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch06-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "खोज",
+          "description": "खोज के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-hi-ch06-quiz",
+          "contentId": "music-hi-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-hi-ch06-quiz-hash",
+          "moduleId": "music-hindi-001",
+          "title": "क्विज़: खोज",
+          "description": "क्विज़: खोज के बारे में अपनी जानकारी परखने के लिए क्विज खेलें।",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-hi-ch06-quiz-q01",
+                "question": "Music App सही गाना कैसे ढूंढ लेता है, भले ही आप नाम थोड़ा ग़लत spell करें?",
+                "options": [
+                  "यह data में patterns का इस्तेमाल करता है ताकि आपकी search को मिलते-जुलते गाने से match कर सके",
+                  "यह तभी काम करता है जब सही type किया गया हो",
+                  "यह सिर्फ album cover के मुताबिक songs को चुनता है",
+                  "यह हर बार listeners से दुबारा search करने को कहता है"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-hi-ch06-quiz-q02",
+                "question": "एक Applied Scientist, machine learning model को बेहतर बनाने में कैसे मदद करता है?",
+                "options": [
+                  "Examples के साथ उसको सिखाकर और उसकी ग़लतियों की जाँच करके",
+                  "App की screen design करके",
+                  "Music Labels को call करके",
+                  "गाने के बोल लिखकर"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-hi-ch07-video",
+          "contentId": "music-hi-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-hi-ch07-video-hash",
+          "moduleId": "music-hindi-001",
+          "title": "लय के पीछे के अधिकार",
+          "description": "लय के पीछे के अधिकार के बारे में जानने के लिए वीडियो देखें।",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-hi-ch07-quiz",
+          "contentId": "music-hi-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-hi-ch07-quiz-hash",
+          "moduleId": "music-hindi-001",
+          "title": "क्विज़: लय के पीछे के अधिकार",
+          "description": "क्विज़: लय के पीछे के अधिकार के बारे में अपनी जानकारी परखने के लिए क्विज खेलें।",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-hi-ch07-quiz-q01",
+                "question": "कौन ensure करता है कि सारे licensing नियमों का पालन हो रहा है?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Lawyer",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-hi-ch07-quiz-q02",
+                "question": "Music app पर किसी गाने को play करने से पहले, उसके owners से क्या चाहिए होता है?",
+                "options": [
+                  "गाना play करने की permission या license",
+                  "गाने का नाम और artist की details",
+                  "App में गाने को दिखाने की जगह",
+                  "एक playlist जहाँ गाना add हो सके"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-telugu-001",
+      "contentId": "music-telugu-001",
+      "version": "1.0.0",
+      "hash": "music-telugu-hash",
+      "title": "Amazon Music: బీట్స్ వెనుక ఉన్న కెరీర్లు",
+      "description": "ఒక tap. లక్షల పాటలు. Beats వెనుకకు వెళ్లి Amazon Music app design, coding, AI, licensing మరియు partnerships ద్వారా music listeners వరకు ఎలా చేరుస్తుందో తెలుసుకోండి.",
+      "language": "Telugu",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-te-ch01-video",
+          "contentId": "music-te-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch01-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "ఏ. ఆర్. రెహ్మాన్ పరిచయం",
+          "description": "ఏ. ఆర్. రెహ్మాన్ పరిచయం గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-te-ch02-video",
+          "contentId": "music-te-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch02-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "మీ భవిష్యత్ స్వరూపాన్ని కలవాలనుకుంటున్నారా?",
+          "description": "మీ భవిష్యత్ స్వరూపాన్ని కలవాలనుకుంటున్నారా? గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-te-ch03-video",
+          "contentId": "music-te-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch03-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "యాప్ అభివృద్ధి యొక్క ఆర్కెస్ట్రా",
+          "description": "యాప్ అభివృద్ధి యొక్క ఆర్కెస్ట్రా గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-te-ch04-video",
+          "contentId": "music-te-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch04-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "బీట్ తర్వాత బీట్: ఒక యాప్ ఎలా పనిచేస్తుంది",
+          "description": "బీట్ తర్వాత బీట్: ఒక యాప్ ఎలా పనిచేస్తుంది గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-te-ch04-quiz",
+          "contentId": "music-te-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-te-ch04-quiz-hash",
+          "moduleId": "music-telugu-001",
+          "title": "క్విజ్: బీట్ తర్వాత బీట్: ఒక యాప్ ఎలా పనిచేస్తుంది",
+          "description": "క్విజ్: బీట్ తర్వాత బీట్: ఒక యాప్ ఎలా పనిచేస్తుంది గురించి మీ జ్ఞానాన్ని పరీక్షించడానికి క్విజ్ తీసుకోండి.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-te-ch04-quiz-q01",
+                "question": "కొత్త app feature ని తయారు చేయడానికి చాలా మంది కలిసి పని చేస్తారు. మొదటి నుంచి చివరి వరకు ఏం జరుగుతుంది?",
+                "options": [
+                  "డిజైన్ → సింగ్ → లిసన్ → లాంచ్",
+                  "ప్లాన్ → డిజైన్ → బిల్డ్ → లాంచ్",
+                  "ప్లే → సెర్చ్ → సింగ్ → కోడ్",
+                  "యాప్ → సాంగ్ → సింగర్ → లిసనర్"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-te-ch04-quiz-q02",
+                "question": "ఒక app ని తయారు చేయడం orchestra లాంటిది ఎందుకు?",
+                "options": [
+                  "ఎందుకంటే వేర్వేరు teams కలిసి ఒక experience ని తయారు చేస్తాయి",
+                  "ఎందుకంటే engineers మాత్రమే app లో అన్నీ నిర్ణయిస్తారు",
+                  "ఎందుకంటే designers, engineers, managers అందరూ ఒకే పని చేస్తారు",
+                  "ఎందుకంటే screen design రెడీ అయితే app పూర్తవుతుంది"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-te-ch05-video",
+          "contentId": "music-te-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch05-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "లేబుల్ సంబంధాలతో అనుసంధానం",
+          "description": "లేబుల్ సంబంధాలతో అనుసంధానం గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-te-ch05-quiz",
+          "contentId": "music-te-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-te-ch05-quiz-hash",
+          "moduleId": "music-telugu-001",
+          "title": "క్విజ్: లేబుల్ సంబంధాలతో అనుసంధానం",
+          "description": "క్విజ్: లేబుల్ సంబంధాలతో అనుసంధానం గురించి మీ జ్ఞానాన్ని పరీక్షించడానికి క్విజ్ తీసుకోండి.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-te-ch05-quiz-q01",
+                "question": "Artists, record labels, మరియు music platform ని ఎవరు connect చేస్తారు?",
+                "options": [
+                  "ఇంజనీర్",
+                  "డిజైనర్",
+                  "లేబుల్ రిలేషన్స్ మేనేజర్",
+                  "సింగర్"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-te-ch05-quiz-q02",
+                "question": "Label Relations team ఒక bridge లాంటిది. ఈ bridge ఏమిని connect చేస్తుంది?",
+                "options": [
+                  "Artists, music labels, మరియు Amazon Music",
+                  "Listeners, playlists, మరియు search results",
+                  "Designers, engineers, మరియు app features",
+                  "Lawyers, licenses, మరియు song permissions"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-te-ch06-video",
+          "contentId": "music-te-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch06-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "శోధన",
+          "description": "శోధన గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-te-ch06-quiz",
+          "contentId": "music-te-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-te-ch06-quiz-hash",
+          "moduleId": "music-telugu-001",
+          "title": "క్విజ్: శోధన",
+          "description": "క్విజ్: శోధన గురించి మీ జ్ఞానాన్ని పరీక్షించడానికి క్విజ్ తీసుకోండి.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-te-ch06-quiz-q01",
+                "question": "మీరు song పేరు కొంచెం తప్పుగా spell చేసినా కూడా, music app సరైన songని ఎలా కనుక్కుంటుంది?",
+                "options": [
+                  "ఇది data లోని patterns ని ఉపయోగించి, మీ search కి ఎక్కువగా match అయ్యే song ని కనుక్కుంటుంది",
+                  "ప్రతి letter correct గా type చేసినప్పుడే ఇది పనిచేస్తుంది",
+                  "ఇది album covers ఆధారంగా మాత్రమే songs ని ఎంచుకుంటుంది",
+                  "ప్రతి సారి listener ని మళ్లీ search చేయమని అడుగుతుంది"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-te-ch06-quiz-q02",
+                "question": "ఒక Applied Scientist, machine learning model ని improve చేయడంలో ఎలా సహాయం చేస్తారు?",
+                "options": [
+                  "Examples తో train చేసి, mistakes ని check చేస్తారు",
+                  "App screen ని design చేస్తారు",
+                  "Music labels కి calls చేస్తారు",
+                  "Song lyrics రాస్తారు"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-te-ch07-video",
+          "contentId": "music-te-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-te-ch07-video-hash",
+          "moduleId": "music-telugu-001",
+          "title": "లయ వెనుక ఉన్న హక్కులు",
+          "description": "లయ వెనుక ఉన్న హక్కులు గురించి తెలుసుకోవడానికి వీడియోను చూడండి.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-te-ch07-quiz",
+          "contentId": "music-te-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-te-ch07-quiz-hash",
+          "moduleId": "music-telugu-001",
+          "title": "క్విజ్: లయ వెనుక ఉన్న హక్కులు",
+          "description": "క్విజ్: లయ వెనుక ఉన్న హక్కులు గురించి మీ జ్ఞానాన్ని పరీక్షించడానికి క్విజ్ తీసుకోండి.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-te-ch07-quiz-q01",
+                "question": "అన్ని licensing rules follow అవుతున్నాయో లేదో ఎవరు చూసుకుంటారు?",
+                "options": [
+                  "ఇంజనీర్",
+                  "డిజైనర్",
+                  "లాయర్",
+                  "సింగర్"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-te-ch07-quiz-q02",
+                "question": "ఒక music app, song ని play చేయడానికి ముందు, ఆ song owners నుంచి ఏమి కావాలి?",
+                "options": [
+                  "Song ని play చేయడానికి permission లేదా license",
+                  "Song పేరు మరియు artist details",
+                  "App లో song ని చూపించడానికి ఒక place",
+                  "Song ని add చేయడానికి ఒక playlist"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-gujarati-001",
+      "contentId": "music-gujarati-001",
+      "version": "1.0.0",
+      "hash": "music-gujarati-hash",
+      "title": "Amazon Music: બીટ્સ પાછળની કારકિર્દીઓ",
+      "description": "એક tap. લાખો ગીતો. Beats ની પાછળ જઈ જાણો કે Amazon Music app design, coding, AI, licensing અને partnerships દ્વારા music listeners સુધી કેવી રીતે પહોંચે છે.",
+      "language": "Gujarati",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-gu-ch01-video",
+          "contentId": "music-gu-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch01-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "એ. આર. રહેમાન પરિચય",
+          "description": "એ. આર. રહેમાન પરિચય વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-gu-ch02-video",
+          "contentId": "music-gu-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch02-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "શું તમે તમારા ભવિષ્યના સ્વને મળવા માંગો છો?",
+          "description": "શું તમે તમારા ભવિષ્યના સ્વને મળવા માંગો છો? વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-gu-ch03-video",
+          "contentId": "music-gu-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch03-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "એપ વિકાસનું ઓર્કેસ્ટ્રા",
+          "description": "એપ વિકાસનું ઓર્કેસ્ટ્રા વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-gu-ch04-video",
+          "contentId": "music-gu-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch04-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "બીટ પછી બીટ: એક એપ કેવી રીતે કાર્ય કરે છે",
+          "description": "બીટ પછી બીટ: એક એપ કેવી રીતે કાર્ય કરે છે વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-gu-ch04-quiz",
+          "contentId": "music-gu-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-gu-ch04-quiz-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "ક્વિઝ: બીટ પછી બીટ: એક એપ કેવી રીતે કાર્ય કરે છે",
+          "description": "ક્વિઝ: બીટ પછી બીટ: એક એપ કેવી રીતે કાર્ય કરે છે વિશે તમારા જ્ઞાનની ચકાસણી કરવા માટે ક્વિઝ રમો.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-gu-ch04-quiz-q01",
+                "question": "નવું app feature બનાવવા માટે, ઘણા લોકો એક સાથે કામ કરે છે. પહેલાં શું થાય છે અને આખરે શું થાય છે?",
+                "options": [
+                  "ડિઝાઇન → સિંગ → લિસન → લોન્ચ",
+                  "પ્લાન → ડિઝાઇન → બિલ્ડ → લોન્ચ",
+                  "પ્લે → સર્ચ → સિંગ → કોડ",
+                  "એપ → સોંગ → સિંગર → લિસનર"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-gu-ch04-quiz-q02",
+                "question": "App બનાવવું orchestraની માફક કેમ છે?",
+                "options": [
+                  "કારણ કે વિવિધ teams એક સાથે કામ કરે છે એક experience બનાવવા માટે",
+                  "કારણ કે માત્ર engineers appમાં બધું નક્કી કરે છે",
+                  "કારણ કે designers, engineers અને managers બધા એક જ કામ કરે છે",
+                  "કારણ કે app સંપૂર્ણ થાય છે એક વાર screen design તૈયાર થાય"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-gu-ch05-video",
+          "contentId": "music-gu-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch05-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "લેબલ સંબંધો સાથે જોડાણ",
+          "description": "લેબલ સંબંધો સાથે જોડાણ વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-gu-ch05-quiz",
+          "contentId": "music-gu-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-gu-ch05-quiz-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "ક્વિઝ: લેબલ સંબંધો સાથે જોડાણ",
+          "description": "ક્વિઝ: લેબલ સંબંધો સાથે જોડાણ વિશે તમારા જ્ઞાનની ચકાસણી કરવા માટે ક્વિઝ રમો.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-gu-ch05-quiz-q01",
+                "question": "Artists, record labels અને music platformને કોણ મળાવે છે?",
+                "options": [
+                  "ઇજનેર",
+                  "ડિઝાઇનર",
+                  "લેબલ રિલેશન્સ મેનેજર",
+                  "સિંગર"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-gu-ch05-quiz-q02",
+                "question": "Label Relations team એક પુલની માફક છે. આ પુલ કોને જોડે છે?",
+                "options": [
+                  "Artists, music labels અને Amazon Music",
+                  "Listeners, playlists અને search results",
+                  "Designers, engineers અને app features",
+                  "Lawyers, licenses અને song permissions"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-gu-ch06-video",
+          "contentId": "music-gu-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch06-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "શોધ",
+          "description": "શોધ વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-gu-ch06-quiz",
+          "contentId": "music-gu-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-gu-ch06-quiz-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "ક્વિઝ: શોધ",
+          "description": "ક્વિઝ: શોધ વિશે તમારા જ્ઞાનની ચકાસણી કરવા માટે ક્વિઝ રમો.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-gu-ch06-quiz-q01",
+                "question": "Music app સાચું ગીત કેવી રીતે શોધે છે જો તમે નામ થોડું ખોટું spell કરો?",
+                "options": [
+                  "તે dataમાં patterns વાપરે છે તમારી searchને સૌથી સંબંધિત ગીત સાથે મેળવવા માટે",
+                  "તે માત્ર કામ કરે છે જ્યારે દરેક લેટર બરાબર type થાય",
+                  "તે songs પસંદ કરે છે માત્ર album coversના આધારે",
+                  "તે listenerને ફરીથી search કરવા માટે કહે છે દરેક વખતે"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-gu-ch06-quiz-q02",
+                "question": "Applied Scientist machine learning modelને સુધારવામાં કેવી રીતે મદદ કરે છે?",
+                "options": [
+                  "તેને examples સાથે ટ્રેનિંગ આપીને અને ભૂલો તપાસીને",
+                  "App screen ડિઝાઇન કરીને",
+                  "Music labelsને કોલ કરીને",
+                  "Song લિરિક્સ લખીને"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-gu-ch07-video",
+          "contentId": "music-gu-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-gu-ch07-video-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "લય પાછળના અધિકારો",
+          "description": "લય પાછળના અધિકારો વિશે જાણવા માટે વિડિયો જુઓ.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-gu-ch07-quiz",
+          "contentId": "music-gu-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-gu-ch07-quiz-hash",
+          "moduleId": "music-gujarati-001",
+          "title": "ક્વિઝ: લય પાછળના અધિકારો",
+          "description": "ક્વિઝ: લય પાછળના અધિકારો વિશે તમારા જ્ઞાનની ચકાસણી કરવા માટે ક્વિઝ રમો.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-gu-ch07-quiz-q01",
+                "question": "સર્વ licensing નિયમો પાલન થાય છે તે ખાતરી કોણ કરે છે?",
+                "options": [
+                  "ઇજનેર",
+                  "ડિઝાઇનર",
+                  "લોયર",
+                  "સિંગર"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-gu-ch07-quiz-q02",
+                "question": "Music app song વગાડી શકે તે પહેલાં, તેને songના ownerથી શું જોઈએ છે?",
+                "options": [
+                  "Permission અથવા license song વગાડવા માટે",
+                  "Songનું નામ અને artist ડીટેલ્સ",
+                  "Appમાં song બતાવવા માટે એક જગ્યા",
+                  "એક પ્લેલિસ્ટ જ્યાં song ઉમેરી શકાય"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-marathi-001",
+      "contentId": "music-marathi-001",
+      "version": "1.0.0",
+      "hash": "music-marathi-hash",
+      "title": "Amazon Music: बीट्समागील करिअर्स",
+      "description": "एक tap. लाखो गाणी. Beats च्या मागे जाऊन जाणून घ्या की Amazon Music app design, coding, AI, licensing आणि partnerships द्वारे music listeners पर्यंत कसे पोहोचवते.",
+      "language": "Marathi",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-mr-ch01-video",
+          "contentId": "music-mr-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch01-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "ए. आर. रहमान परिचय",
+          "description": "ए. आर. रहमान परिचय बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-mr-ch02-video",
+          "contentId": "music-mr-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch02-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "तुम्हाला तुमच्या भविष्यातील स्वतःला भेटायचे आहे का?",
+          "description": "तुम्हाला तुमच्या भविष्यातील स्वतःला भेटायचे आहे का? बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-mr-ch03-video",
+          "contentId": "music-mr-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch03-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "अॅप विकासाचे ऑर्केस्ट्रा",
+          "description": "अॅप विकासाचे ऑर्केस्ट्रा बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-mr-ch04-video",
+          "contentId": "music-mr-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch04-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "ठेका मागून ठेका: अॅप कसे कार्य करते",
+          "description": "ठेका मागून ठेका: अॅप कसे कार्य करते बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-mr-ch04-quiz",
+          "contentId": "music-mr-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-mr-ch04-quiz-hash",
+          "moduleId": "music-marathi-001",
+          "title": "क्विझ: ठेका मागून ठेका: अॅप कसे कार्य करते",
+          "description": "क्विझ: ठेका मागून ठेका: अॅप कसे कार्य करते बद्दल तुमच्या ज्ञानाची चाचणी घेण्यासाठी क्विझ सोडवा.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-mr-ch04-quiz-q01",
+                "question": "App feature तयार करण्यासाठी अनेक लोक एकत्र काम करतात. सुरुवातीपासून शेवटपर्यंत काय घडतं?",
+                "options": [
+                  "डिझाइन → गाणं → ऐकणं → लॉन्च",
+                  "प्लॅन → डिझाइन → बिल्ड → लॉन्च",
+                  "प्ले → सर्च → गाणं → कोड",
+                  "अ‍ॅप → गाणं → गायक → श्रोता"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-mr-ch04-quiz-q02",
+                "question": "App तयार करणं orchestra सारखं का असतं?",
+                "options": [
+                  "कारण वेगवेगळ्या teams एकत्र येऊन एक experience तयार करतात",
+                  "कारण App मध्ये हर फैसला सिर्फ engineers लेते हैं।",
+                  "कारण designers, engineers, आणि managers सगळे एकच काम करतात",
+                  "कारण screen designs तयार होतेही App पूरा हो जाता है।"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-mr-ch05-video",
+          "contentId": "music-mr-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch05-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "लेबल संबंधांशी जोडणी",
+          "description": "लेबल संबंधांशी जोडणी बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-mr-ch05-quiz",
+          "contentId": "music-mr-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-mr-ch05-quiz-hash",
+          "moduleId": "music-marathi-001",
+          "title": "क्विझ: लेबल संबंधांशी जोडणी",
+          "description": "क्विझ: लेबल संबंधांशी जोडणी बद्दल तुमच्या ज्ञानाची चाचणी घेण्यासाठी क्विझ सोडवा.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-mr-ch05-quiz-q01",
+                "question": "Artists, record labels, आणि music platform कोण जोडतं?",
+                "options": [
+                  "इंजिनियर",
+                  "डिझायनर",
+                  "लेबल रिलेशन्स मॅनेजर",
+                  "गायक"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-mr-ch05-quiz-q02",
+                "question": "Label Relations team एका पुलासारखी असते. हा पूल कोणाला जोडतो?",
+                "options": [
+                  "Artists, music labels, आणि Amazon Music",
+                  "Listeners, playlists, search results",
+                  "Designers, engineers, आणि app features",
+                  "Lawyers, licenses, आणि song permissions"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-mr-ch06-video",
+          "contentId": "music-mr-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch06-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "शोध",
+          "description": "शोध बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-mr-ch06-quiz",
+          "contentId": "music-mr-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-mr-ch06-quiz-hash",
+          "moduleId": "music-marathi-001",
+          "title": "क्विझ: शोध",
+          "description": "क्विझ: शोध बद्दल तुमच्या ज्ञानाची चाचणी घेण्यासाठी क्विझ सोडवा.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-mr-ch06-quiz-q01",
+                "question": "गाण्याचं नाव थोडं चुकीचं लिहिलं तरी music app योग्य गाणं कसं शोधतं?",
+                "options": [
+                  "ते data मधले patterns वापरून तुमच्या search शी सर्वात जुळणारं गाणं शोधतं",
+                  "प्रत्येक अक्षर बरोबर typed केलं तरच ते काम करतं",
+                  "ते फक्त अल्बम कव्हर पाहून song निवडतं",
+                  "हे प्रत्येक वेळी listener पुन्हा search करायला सांगतं"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-mr-ch06-quiz-q02",
+                "question": "Applied Scientist machine learning model सुधारण्यासाठी कशी मदत करतो?",
+                "options": [
+                  "Examples द्वारे ट्रेन करून आणि चुका तपासून",
+                  "App screen डिझाइन करून",
+                  "Music Labels ना कॉल करून",
+                  "Songs चे बोल लिहून"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-mr-ch07-video",
+          "contentId": "music-mr-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-mr-ch07-video-hash",
+          "moduleId": "music-marathi-001",
+          "title": "लयीमागील हक्क",
+          "description": "लयीमागील हक्क बद्दल जाणून घेण्यासाठी व्हिडिओ पहा.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-mr-ch07-quiz",
+          "contentId": "music-mr-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-mr-ch07-quiz-hash",
+          "moduleId": "music-marathi-001",
+          "title": "क्विझ: लयीमागील हक्क",
+          "description": "क्विझ: लयीमागील हक्क बद्दल तुमच्या ज्ञानाची चाचणी घेण्यासाठी क्विझ सोडवा.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-mr-ch07-quiz-q01",
+                "question": "सर्व licensing नियम पाळले जात आहेत याची खात्री कोण करतं?",
+                "options": [
+                  "इंजिनियर",
+                  "डिझायनर",
+                  "लॉयर",
+                  "गायक"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-mr-ch07-quiz-q02",
+                "question": "Music app वर कोणताही song play करण्यापूर्वी, त्याच्या owners कडून काय आवश्यक असतं?",
+                "options": [
+                  "Song play करण्यासाठी permission किंवा license",
+                  "Song चे नाव आणि artist ची माहिती",
+                  "App मध्ये song दाखवण्यासाठी जागा",
+                  "Song जोडता येईल अशी प्लेलिस्ट"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-kannada-001",
+      "contentId": "music-kannada-001",
+      "version": "1.0.0",
+      "hash": "music-kannada-hash",
+      "title": "Amazon Music: ಬೀಟ್ಸ್ ಹಿಂದೆ ಇರುವ ವೃತ್ತಿಗಳು",
+      "description": "ಒಂದು tap. ಲಕ್ಷಾಂತರ ಹಾಡುಗಳು. Beats ಹಿಂದೆ ಹೋಗಿ Amazon Music app design, coding, AI, licensing ಮತ್ತು partnerships ಮೂಲಕ music listeners ಗೆ ಹೇಗೆ ತಲುಪಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ತಿಳಿಯಿರಿ.",
+      "language": "Kannada",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-kn-ch01-video",
+          "contentId": "music-kn-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch01-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಎ. ಆರ್. ರೆಹಮಾನ್ ಪರಿಚಯ",
+          "description": "ಎ. ಆರ್. ರೆಹಮಾನ್ ಪರಿಚಯ ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-kn-ch02-video",
+          "contentId": "music-kn-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch02-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ನಿಮ್ಮ ಭವಿಷ್ಯದ ಸ್ವವನ್ನು ಭೇಟಿ ಮಾಡಲು ನೀವು ಬಯಸುವಿರಾ?",
+          "description": "ನಿಮ್ಮ ಭವಿಷ್ಯದ ಸ್ವವನ್ನು ಭೇಟಿ ಮಾಡಲು ನೀವು ಬಯಸುವಿರಾ? ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-kn-ch03-video",
+          "contentId": "music-kn-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch03-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಆಪ್ ಅಭಿವೃದ್ಧಿಯ ಆರ್ಕೆಸ್ಟ್ರಾ",
+          "description": "ಆಪ್ ಅಭಿವೃದ್ಧಿಯ ಆರ್ಕೆಸ್ಟ್ರಾ ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-kn-ch04-video",
+          "contentId": "music-kn-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch04-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಬೀಟ್ ನಂತರ ಬೀಟ್: ಒಂದು ಆಪ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+          "description": "ಬೀಟ್ ನಂತರ ಬೀಟ್: ಒಂದು ಆಪ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-kn-ch04-quiz",
+          "contentId": "music-kn-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-kn-ch04-quiz-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಕ್ವಿಜ್: ಬೀಟ್ ನಂತರ ಬೀಟ್: ಒಂದು ಆಪ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+          "description": "ಕ್ವಿಜ್: ಬೀಟ್ ನಂತರ ಬೀಟ್: ಒಂದು ಆಪ್ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಕುರಿತು ನಿಮ್ಮ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸಲು ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-kn-ch04-quiz-q01",
+                "question": "ಹೊಸೊಂದು app feature ಅಭಿವೃದ್ಧಿಪಡಿಸಲು ಹಲವಾರು ಜನ ಒಟ್ಟಿಗೆ ಶ್ರಮಿಸುತ್ತಾರೆ. ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ ಈ ಹಂತಗಳು ನಡೆಯುತ್ತವೆ:",
+                "options": [
+                  "ಡಿಸೈನ್ - ಹಾಡುವುದು - ಕೇಳುವುದು - ಬಿಡುಗಡೆ",
+                  "ಪ್ಲ್ಯಾನ್ - ಡಿಸೈನ್ - ಅಭಿವೃದ್ಧಿ - ಬಿಡುಗಡೆ",
+                  "ಪ್ಲೇ - ಹುಡುಕುವುದು - ಹಾಡುವುದು - ಕೋಡ್",
+                  "ಆಪ್ - ಹಾಡು - ಗಾಯಕ - ಕೇಳುವವ"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-kn-ch04-quiz-q02",
+                "question": "App ಒಂದರ ಅಭಿವೃದ್ಧಿ orchestra ನಡೆಸುವುದಕ್ಕೆ, ಯಾಕೆ ಸಮ?",
+                "options": [
+                  "ಯಾಕೆಂದರೆ ಬೇರೆ-ಬೇರೆ team-ಗಳು ಒಂದು ಅನುಭವವನ್ನು ರೂಪಿಸಲು ಒಟ್ಟಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+                  "ಯಾಕೆಂದರೆ appನ ಎಲ್ಲಾ ವಿಷಯಗಳನ್ನು engineerಗಳು ನಿರ್ಧರಿಸುತ್ತಾರೆ",
+                  "ಯಾಕೆಂದರೆ designer-ಗಳು, engineer-ಗಳು ಮತ್ತು manager-ಗಳು ಎಲ್ಲಾ ಒಂದೇ ಕೆಲಸ ಮಾಡುತ್ತಾರೆ.",
+                  "ಯಾಕೆಂದರೆ screen design ತಯಾರಾದರೆ ಆಪ್ ತಯಾರಾದಂತೆ"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-kn-ch05-video",
+          "contentId": "music-kn-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch05-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಲೇಬಲ್ ಸಂಬಂಧಗಳೊಂದಿಗೆ ಸಂಪರ್ಕ",
+          "description": "ಲೇಬಲ್ ಸಂಬಂಧಗಳೊಂದಿಗೆ ಸಂಪರ್ಕ ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-kn-ch05-quiz",
+          "contentId": "music-kn-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-kn-ch05-quiz-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಕ್ವಿಜ್: ಲೇಬಲ್ ಸಂಬಂಧಗಳೊಂದಿಗೆ ಸಂಪರ್ಕ",
+          "description": "ಕ್ವಿಜ್: ಲೇಬಲ್ ಸಂಬಂಧಗಳೊಂದಿಗೆ ಸಂಪರ್ಕ ಕುರಿತು ನಿಮ್ಮ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸಲು ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-kn-ch05-quiz-q01",
+                "question": "Artist-ಗಳು, record labelಗಳು ಹಾಗೂ music platformಗಳನ್ನು ಯಾರು ಸಂಪರ್ಕಿಸುತ್ತಾರೆ?",
+                "options": [
+                  "ಇಂಜಿನಿಯರ್",
+                  "ಡಿಸೈನರ್",
+                  "ಲೇಬಲ್ ರಿಲೇಶನ್ಸ್ ಮ್ಯಾನೇಜರ್",
+                  "ಗಾಯಕ"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-kn-ch05-quiz-q02",
+                "question": "Label relations team ಒಂದು ಸೇತುವೆ ಇದ್ದಂತೆ. ಈ ಸೇತುವೆ ಯಾವುದರ ಜೊತೆ ಸಂಪರ್ಕ ಕಲ್ಪಿಸುತ್ತದೆ?",
+                "options": [
+                  "Artistಗಳು, music labelಗಳು ಹಾಗೂ Amazon Music",
+                  "Listeners, playlistಗಳು ಹಾಗೂ search resultಗಳು",
+                  "Designersಗಳು, engineersಗಳು ಹಾಗೂ App featureಗಳು",
+                  "Lawyerಗಳು, licensesಗಳು ಹಾಗೂ song permissionಗಳು"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-kn-ch06-video",
+          "contentId": "music-kn-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch06-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಹುಡುಕಾಟ",
+          "description": "ಹುಡುಕಾಟ ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-kn-ch06-quiz",
+          "contentId": "music-kn-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-kn-ch06-quiz-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಕ್ವಿಜ್: ಹುಡುಕಾಟ",
+          "description": "ಕ್ವಿಜ್: ಹುಡುಕಾಟ ಕುರಿತು ನಿಮ್ಮ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸಲು ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-kn-ch06-quiz-q01",
+                "question": "ಹಾಡಿನ ಹೆಸರನ್ನು ಸ್ವಲ್ಪ ತಪ್ಪಾಗಿ spell ಮಾಡಿದರೂ music app ಹೇಗೆ ಸರಿಯಾದ ಹಾಡನ್ನು ಹುಡುಕಿಕೊಡುತ್ತದೆ?",
+                "options": [
+                  "Dataದಲ್ಲಿನ patternಗಳನ್ನು ಬಳಸಿ, search ಜೊತೆ ಸಂಭವ್ಯ ಹಾಡನ್ನು ಹೊಂದಿಸಿ ನೋಡುತ್ತದೆ",
+                  "ಪ್ರತಿಯೊಂದು ಅಕ್ಷರ ಸರಿಯಾಗಿ type ಮಾಡಿದಾಗ ಮಾತ್ರ, ಅದು ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+                  "ಕೇವಲ album coverಗಳ ಆಧಾರದ ಮೇಲೆ songಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ",
+                  "Listenerಗಳನ್ನು ಮತ್ತೆ-ಮತ್ತೆ search ಮಾಡಲು ಕೇಳುತ್ತದೆ"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-kn-ch06-quiz-q02",
+                "question": "Applied Scientist ಹೇಗೆ machine learning model ಅನ್ನು ಸುಧಾರಿಸುತ್ತಾನೆ?",
+                "options": [
+                  "Example-ಗಳೊಂದಿಗೆ ತರಬೇತಿ ನೀಡಿ, ತಪ್ಪುಗಳನ್ನು ಪರಿಶೀಲಿಸುವ ಮೂಲಕ",
+                  "App screen ಅನ್ನು ಡಿಸೈನ್ ಮಾಡುವ ಮೂಲಕ",
+                  "Music labelಗಳನ್ನು ಸಂಪರ್ಕಿಸುವ ಮೂಲಕ",
+                  "Songನ ಸಾಹಿತ್ಯ ಬರೆಯುವ ಮೂಲಕ"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-kn-ch07-video",
+          "contentId": "music-kn-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-kn-ch07-video-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಲಯದ ಹಿಂದಿರುವ ಹಕ್ಕುಗಳು",
+          "description": "ಲಯದ ಹಿಂದಿರುವ ಹಕ್ಕುಗಳು ಕುರಿತು ತಿಳಿಯಲು ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸಿ.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-kn-ch07-quiz",
+          "contentId": "music-kn-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-kn-ch07-quiz-hash",
+          "moduleId": "music-kannada-001",
+          "title": "ಕ್ವಿಜ್: ಲಯದ ಹಿಂದಿರುವ ಹಕ್ಕುಗಳು",
+          "description": "ಕ್ವಿಜ್: ಲಯದ ಹಿಂದಿರುವ ಹಕ್ಕುಗಳು ಕುರಿತು ನಿಮ್ಮ ಜ್ಞಾನವನ್ನು ಪರೀಕ್ಷಿಸಲು ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-kn-ch07-quiz-q01",
+                "question": "Licensingನ ನಿಯಮಗಳು ಪಾಲನೆಯಾಗುವಂತೆ ಯಾರು ನೋಡಿಕೊಳ್ಳುತ್ತಾರೆ?",
+                "options": [
+                  "ಇಂಜಿನಿಯರ್",
+                  "ಡಿಸೈನರ್",
+                  "ವಕೀಲ",
+                  "ಗಾಯಕ"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-kn-ch07-quiz-q02",
+                "question": "Music app song ಒಂದನ್ನು ಪ್ಲೇ ಮಾಡುವ ಮೊದಲು, ಹಾಡಿನ ownerಗಳಿಂದ ಏನು ಪಡೆದುಕೊಂಡಿರಬೇಕು?",
+                "options": [
+                  "Song ಪ್ಲೇ ಮಾಡಲು permission ಅಥವಾ license",
+                  "Songನ ಹೆಸರು ಮತ್ತು artistನ ಮಾಹಿತಿಗಳು",
+                  "App ನಲ್ಲಿ song ಅನ್ನು ಪ್ರದರ್ಶಿಸಲು ಒಂದು ನಿರ್ದಿಷ್ಟವಾದ ಜಾಗ",
+                  "ಒಂದು ಪ್ಲೇಲಿಸ್ಟ್ - song ಅನ್ನು ಅದರಲ್ಲಿ ಸೇರಿಸಲು"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
+    },
+    {
+      "id": "music-tamil-001",
+      "contentId": "music-tamil-001",
+      "version": "1.0.0",
+      "hash": "music-tamil-hash",
+      "title": "Amazon Music: பீட்ஸின் பின்னாலுள்ள தொழில்வாய்ப்புகள்",
+      "description": "ஒரு tap. இலட்சக்கணக்கான பாடல்கள். Beats-க்குப் பின்னால் சென்று Amazon Music app design, coding, AI, licensing மற்றும் partnerships மூலம் music listeners-க்கு எப்படி சென்றடைகிறது என்பதை அறியுங்கள்.",
+      "language": "Tamil",
+      "thumbnailUrl": "",
+      "lessons": [
+        {
+          "id": "music-ta-ch01-video",
+          "contentId": "music-ta-ch01-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch01-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "ஏ. ஆர். ரஹ்மான் அறிமுகம்",
+          "description": "ஏ. ஆர். ரஹ்மான் அறிமுகம் பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 1,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_1.mkv"
+        },
+        {
+          "id": "music-ta-ch02-video",
+          "contentId": "music-ta-ch02-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch02-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "உங்கள் எதிர்கால சுயத்தை சந்திக்க விரும்புகிறீர்களா?",
+          "description": "உங்கள் எதிர்கால சுயத்தை சந்திக்க விரும்புகிறீர்களா? பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 2,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_2.mkv"
+        },
+        {
+          "id": "music-ta-ch03-video",
+          "contentId": "music-ta-ch03-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch03-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "ஆப் உருவாக்கத்தின் இசைக்குழு",
+          "description": "ஆப் உருவாக்கத்தின் இசைக்குழு பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 3,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_3.mkv"
+        },
+        {
+          "id": "music-ta-ch04-video",
+          "contentId": "music-ta-ch04-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch04-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "தாளம் தாளமாக: ஒரு ஆப் எவ்வாறு செயல்படுகிறது",
+          "description": "தாளம் தாளமாக: ஒரு ஆப் எவ்வாறு செயல்படுகிறது பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 4,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_4.mkv",
+          "isCourseCompletionCriteria": true
+        },
+        {
+          "id": "music-ta-ch04-quiz",
+          "contentId": "music-ta-ch04-quiz",
+          "version": "1.0.0",
+          "hash": "music-ta-ch04-quiz-hash",
+          "moduleId": "music-tamil-001",
+          "title": "வினாடி வினா: தாளம் தாளமாக: ஒரு ஆப் எவ்வாறு செயல்படுகிறது",
+          "description": "வினாடி வினா: தாளம் தாளமாக: ஒரு ஆப் எவ்வாறு செயல்படுகிறது பற்றிய உங்கள் அறிவை சோதிக்க வினாடி வினாவை எதிர்கொள்ளுங்கள்.",
+          "type": "quiz",
+          "order": 5,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-ta-ch04-quiz-q01",
+                "question": "ஒரு புதிய app feature உருவாக்க பல பேர் சேர்ந்து வேலை செய்கிறார்கள். முதலில் இருந்து கடைசிவரை என்ன நடக்கும்?",
+                "options": [
+                  "Design → Sing → Listen → Launch",
+                  "Plan → Design → Build → Launch",
+                  "Play → Search → Sing → Code",
+                  "App → Song → Singer → Listener"
+                ],
+                "correctAnswerIndex": 1
+              },
+              {
+                "id": "music-ta-ch04-quiz-q02",
+                "question": "ஒரு app உருவாக்குவது ஏன் orchestra மாதிரி இருக்கும்?",
+                "options": [
+                  "ஏன்னா வெவ்வேறு teams சேர்ந்து ஒரு அனுபவம் உருவாக்குறாங்க",
+                  "ஏன்னா engineers மட்டும் தான் app-ல எல்லாத்தையும் முடிவு பண்ணுறாங்க",
+                  "ஏன்னா designers, engineers, managers எல்லாரும் ஒரே வேலை செய்றாங்க",
+                  "ஏன்னா screen design முடிஞ்சதும் app complete ஆகிடும்"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-ta-ch05-video",
+          "contentId": "music-ta-ch05-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch05-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "லேபிள் தொடர்புகளுடன் இணைதல்",
+          "description": "லேபிள் தொடர்புகளுடன் இணைதல் பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 6,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_5.mkv"
+        },
+        {
+          "id": "music-ta-ch05-quiz",
+          "contentId": "music-ta-ch05-quiz",
+          "version": "1.0.0",
+          "hash": "music-ta-ch05-quiz-hash",
+          "moduleId": "music-tamil-001",
+          "title": "வினாடி வினா: லேபிள் தொடர்புகளுடன் இணைதல்",
+          "description": "வினாடி வினா: லேபிள் தொடர்புகளுடன் இணைதல் பற்றிய உங்கள் அறிவை சோதிக்க வினாடி வினாவை எதிர்கொள்ளுங்கள்.",
+          "type": "quiz",
+          "order": 7,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-ta-ch05-quiz-q01",
+                "question": "Artists, record labels, மற்றும் music platform-ஐ connect பண்ணது யார்?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Label Relations Manager",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-ta-ch05-quiz-q02",
+                "question": "Label Relations team ஒரு பாலம் மாதிரி. இந்த பாலம் எதை இணைக்கிறது?",
+                "options": [
+                  "Artists, music labels, மற்றும் Amazon Music",
+                  "Listeners, playlists, மற்றும் search results",
+                  "Designers, engineers, மற்றும் app features",
+                  "Lawyers, licenses, மற்றும் song permissions"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-ta-ch06-video",
+          "contentId": "music-ta-ch06-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch06-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "தேடல்",
+          "description": "தேடல் பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 8,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_6.mkv"
+        },
+        {
+          "id": "music-ta-ch06-quiz",
+          "contentId": "music-ta-ch06-quiz",
+          "version": "1.0.0",
+          "hash": "music-ta-ch06-quiz-hash",
+          "moduleId": "music-tamil-001",
+          "title": "வினாடி வினா: தேடல்",
+          "description": "வினாடி வினா: தேடல் பற்றிய உங்கள் அறிவை சோதிக்க வினாடி வினாவை எதிர்கொள்ளுங்கள்.",
+          "type": "quiz",
+          "order": 9,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-ta-ch06-quiz-q01",
+                "question": "ஒரு music app, song பெயர் கொంచம் spelling mistake இருந்தாலும் சரியான song-ஐ எப்படி கண்டுபிடிக்கும்?",
+                "options": [
+                  "அது data-ல இருக்கிற patterns-ஐ use பண்ணி, உங்க search-க்கு சரியான song-ஐ match பண்ணும்",
+                  "எல்லா எழுத்தும் சரியா type பண்ணினா மட்டும் வேலை செய்யும்",
+                  "Album cover பார்த்து மட்டும் songs தேர்வு செய்யும்",
+                  "ஒவ்வொரு தடவையும் listener-ஐ மறுபடியும் search பண்ண சொல்லும்"
+                ],
+                "correctAnswerIndex": 0
+              },
+              {
+                "id": "music-ta-ch06-quiz-q02",
+                "question": "ஒரு Applied Scientist, machine learning model-ஐ எப்படி improve பண்ணார்?",
+                "options": [
+                  "உதாரணங்கள் கொடுத்து train பண்ணி, தவறுகள் check பண்ணுவதால்",
+                  "App screen design பண்ணுவதால்",
+                  "Music labels-க்கு call பண்ணுவதால்",
+                  "Song lyrics எழுதுவதால்"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "music-ta-ch07-video",
+          "contentId": "music-ta-ch07-video",
+          "version": "1.0.0",
+          "hash": "music-ta-ch07-video-hash",
+          "moduleId": "music-tamil-001",
+          "title": "இசைலயத்தின் பின்னுள்ள உரிமைகள்",
+          "description": "இசைலயத்தின் பின்னுள்ள உரிமைகள் பற்றி அறிய வீடியோவை பார்க்கவும்.",
+          "type": "video",
+          "order": 10,
+          "videoUrl": "assets/videos/MUSIC/Music_Career_Tour_Chapter_7.mkv"
+        },
+        {
+          "id": "music-ta-ch07-quiz",
+          "contentId": "music-ta-ch07-quiz",
+          "version": "1.0.0",
+          "hash": "music-ta-ch07-quiz-hash",
+          "moduleId": "music-tamil-001",
+          "title": "வினாடி வினா: இசைலயத்தின் பின்னுள்ள உரிமைகள்",
+          "description": "வினாடி வினா: இசைலயத்தின் பின்னுள்ள உரிமைகள் பற்றிய உங்கள் அறிவை சோதிக்க வினாடி வினாவை எதிர்கொள்ளுங்கள்.",
+          "type": "quiz",
+          "order": 11,
+          "quizData": {
+            "passingScore": 70,
+            "questions": [
+              {
+                "id": "music-ta-ch07-quiz-q01",
+                "question": "Licensing rules எல்லாம் சரியாக follow ஆகுதுனு யார் பார்த்துக்கொள்வாங்க?",
+                "options": [
+                  "Engineer",
+                  "Designer",
+                  "Lawyer",
+                  "Singer"
+                ],
+                "correctAnswerIndex": 2
+              },
+              {
+                "id": "music-ta-ch07-quiz-q02",
+                "question": "ஒரு Music app, ஒரு song play பண்ணுவதற்கு முன்னாடி, அந்தப் பாடலின் Owner-ரிடமிருந்து அதற்கு என்ன தேவைப்படும்?",
+                "options": [
+                  "Song-ஐ play பண்ண permission அல்லது license",
+                  "Song பெயரும் artist details-மும்",
+                  "App-ல song காட்ட ஒரு இடம்",
+                  "Song add பண்ண ஒரு playlist"
+                ],
+                "correctAnswerIndex": 0
+              }
+            ]
+          }
+        }
+      ],
+      "durationMinutes": 20
     }
   ]
 }
