@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: true
+
 jobs:
   # =========================================================
   # WINDOWS RUNNER: Builds NSIS Installer (.exe) & latest.yml
@@ -31,11 +35,14 @@ jobs:
         shell: pwsh
         run: |
           $videoDir = "installer-assets/assets"
-          Write-Host "Downloading videos.rar from GitHub Release..."
-          curl -L -o "$videoDir/videos.rar" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assests-v1/videos.rar"
+          New-Item -ItemType Directory -Force -Path $videoDir | Out-Null
+          Write-Host "Downloading videos.zip from GitHub Release (assets-v2)..."
+          curl.exe -fL -o "$videoDir/videos.zip" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assets-v2/videos.zip"
+          if ($LASTEXITCODE -ne 0) { throw "Failed to download videos.zip" }
           Write-Host "Extracting videos..."
-          7z x "$videoDir/videos.rar" -o"$videoDir" -y
-          Remove-Item "$videoDir/videos.rar" -Force
+          7z x "$videoDir/videos.zip" -o"$videoDir" -y
+          if ($LASTEXITCODE -ne 0) { throw "Failed to extract videos.zip" }
+          Remove-Item "$videoDir/videos.zip" -Force
           Write-Host "Video assets ready:"
           Get-ChildItem "$videoDir/videos" -Recurse | Select-Object FullName
 
@@ -89,12 +96,14 @@ jobs:
 
       - name: Download and extract video assets
         run: |
+          set -euo pipefail
           VIDEO_DIR="installer-assets/assets"
-          echo "Downloading videos.rar from GitHub Release..."
-          curl -L -o "$VIDEO_DIR/videos.rar" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assests-v1/videos.rar"
+          mkdir -p "$VIDEO_DIR"
+          echo "Downloading videos.zip from GitHub Release (assets-v2)..."
+          curl -fL -o "$VIDEO_DIR/videos.zip" "https://github.com/navgurukul/AFE-Learning-App/releases/download/assets-v2/videos.zip"
           echo "Extracting videos..."
-          7z x "$VIDEO_DIR/videos.rar" -o"$VIDEO_DIR" -y
-          rm -f "$VIDEO_DIR/videos.rar"
+          7z x "$VIDEO_DIR/videos.zip" -o"$VIDEO_DIR" -y
+          rm -f "$VIDEO_DIR/videos.zip"
           echo "Video assets ready:"
           ls -lR "$VIDEO_DIR/videos/"
 
@@ -142,3 +151,90 @@ jobs:
             apps/desktop/release/*.AppImage
             apps/desktop/release/latest-linux.yml
           retention-days: 14
+
+  # =========================================================
+  # FINALIZE RELEASE: Publishes Draft Release Live When Tagged
+  # =========================================================
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs:
+      - build-windows
+      - build-linux
+
+    steps:
+      - name: Checkout package metadata
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Finalize and publish tagged release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('apps/desktop/package.json', 'utf8'));
+          const version = pkg.version;
+          const tag = `v${version}`;
+          const repo = process.env.GITHUB_REPOSITORY;
+          const token = process.env.GH_TOKEN;
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            'User-Agent': 'afe-release-publisher',
+          };
+
+          (async () => {
+            const tagRes = await fetch(`https://api.github.com/repos/${repo}/git/ref/tags/${tag}`, { headers });
+            if (tagRes.status === 404) {
+              console.log(`Git tag ${tag} does not exist yet; leaving release as draft.`);
+              return;
+            }
+            if (!tagRes.ok) {
+              throw new Error(`Failed checking tag ${tag}: ${tagRes.status} ${await tagRes.text()}`);
+            }
+
+            const relRes = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, { headers });
+            if (!relRes.ok) {
+              throw new Error(`Failed listing releases: ${relRes.status} ${await relRes.text()}`);
+            }
+            const releases = await relRes.json();
+            const target = releases.find((r) => r.tag_name === tag || r.tag_name === version || r.name === version);
+            if (!target) {
+              throw new Error(`No GitHub release found for ${tag} / ${version}`);
+            }
+            if (!target.draft) {
+              console.log(`Release ${tag} is already published: ${target.html_url}`);
+              return;
+            }
+
+            const assetNames = (target.assets || []).map((a) => a.name);
+            console.log(`Found draft release ${target.id} (${tag}) with assets:`, assetNames);
+            for (const required of ['latest.yml', 'latest-linux.yml']) {
+              if (!assetNames.includes(required)) {
+                throw new Error(`Missing required release metadata asset: ${required}`);
+              }
+            }
+
+            const patchRes = await fetch(`https://api.github.com/repos/${repo}/releases/${target.id}`, {
+              method: 'PATCH',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                tag_name: tag,
+                name: version,
+                draft: false,
+                prerelease: false,
+              }),
+            });
+            if (!patchRes.ok) {
+              throw new Error(`Failed publishing release ${tag}: ${patchRes.status} ${await patchRes.text()}`);
+            }
+            const published = await patchRes.json();
+            console.log(`Published release ${published.tag_name} live at: ${published.html_url}`);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF

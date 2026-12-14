@@ -38,7 +38,9 @@ module.exports = {
             to: 'dev-data',
             filter: [
                 '**/*',
-                '!assets/videos2/**'
+                '!assets/videos2/**',
+                '!assets/*.zip',
+                '!assets/*.rar'
             ],
         },
     ],
