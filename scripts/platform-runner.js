@@ -94,7 +94,7 @@ async function main() {
             // Build backend dependencies once if needed
             console.log('[Runner] Launching desktop and renderer dev servers...');
             const desktopDir = path.join(rootDir, 'apps/desktop');
-            await execute('npx', [
+            await execute('pnpm exec', [
                 'concurrently',
                 '--kill-others',
                 '--success', 'first',
